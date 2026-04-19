@@ -50,6 +50,26 @@ export function fetchMovie(movieId) {
     }
 }
 
+export function searchMovies(query) {
+    return dispatch => {
+        return fetch(`${env.REACT_APP_API_URL}/search`, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': localStorage.getItem('token')
+            },
+            body: JSON.stringify(query),
+            mode: 'cors'
+        }).then((response) => {
+            if (!response.ok) throw Error(response.statusText);
+            return response.json();
+        }).then((res) => {
+            dispatch({ type: actionTypes.SEARCH_MOVIES, results: res });
+        }).catch((e) => console.log(e));
+    }
+}
+
 export function submitReview(data) {
     return dispatch => {
         return fetch(`${env.REACT_APP_API_URL}/reviews`, {
